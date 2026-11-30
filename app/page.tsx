@@ -50,8 +50,8 @@ export default function Home() {
               style={{ objectFit: 'cover' }}
             />
           </div>
-          <div className="relative border-y-4 border-orange-500 bg-white p-6 sm:mt-[-300px] sm:ml-8 sm:w-60 sm:p-8">
-            <h3 className="text-2xl text-slate-700 font-site">
+          <div className="group relative border border-slate-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md sm:mt-[-300px] sm:ml-8 sm:w-60 sm:p-8">
+            <h3 className="border-l-2 border-orange-500 pl-3 text-2xl text-slate-700 transition-colors group-hover:text-orange-500 font-site">
               Nossas Iniciativas
             </h3>
             <p className="text-slate-500 my-6 text-sm">
@@ -78,8 +78,8 @@ export default function Home() {
               style={{ objectFit: 'cover' }}
             />
           </div>
-          <div className="relative border-y-4 border-orange-500 bg-white p-6 sm:ml-24 sm:mt-[-300px] sm:w-60 sm:p-8">
-            <h3 className="text-2xl text-slate-700 font-site">
+          <div className="group relative border border-slate-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md sm:ml-24 sm:mt-[-300px] sm:w-60 sm:p-8">
+            <h3 className="border-l-2 border-orange-500 pl-3 text-2xl text-slate-700 transition-colors group-hover:text-orange-500 font-site">
               Sobre a Apemigos
             </h3>
             <p className="text-slate-500 my-6 text-sm">
@@ -106,8 +106,8 @@ export default function Home() {
               style={{ objectFit: 'cover' }}
             />
           </div>
-          <div className="relative border-y-4 border-orange-500 bg-white p-6 sm:ml-32 sm:mt-[-230px] sm:w-60 sm:p-8">
-            <h3 className="text-2xl text-slate-700 font-site">
+          <div className="group relative border border-slate-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md sm:ml-32 sm:mt-[-230px] sm:w-60 sm:p-8">
+            <h3 className="border-l-2 border-orange-500 pl-3 text-2xl text-slate-700 transition-colors group-hover:text-orange-500 font-site">
               Notícias Recentes
             </h3>
             <p className="text-slate-500 my-6 text-sm">
@@ -129,8 +129,8 @@ export default function Home() {
               style={{ objectFit: 'cover' }}
             />
           </div>
-          <div className="relative border-y-4 border-orange-500 bg-white p-6 sm:ml-24 sm:mt-[-300px] sm:w-60 sm:p-8">
-            <h3 className="text-2xl text-slate-700 font-site">
+          <div className="group relative border border-slate-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md sm:ml-24 sm:mt-[-300px] sm:w-60 sm:p-8">
+            <h3 className="border-l-2 border-orange-500 pl-3 text-2xl text-slate-700 transition-colors group-hover:text-orange-500 font-site">
               Alto Custo sem labirinto
             </h3>
             <p className="text-slate-500 my-6 text-sm">

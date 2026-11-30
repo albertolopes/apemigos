@@ -147,7 +147,7 @@ export default function AltoCustoFlow() {
         {steps.map((step, index) => (
           <article
             key={step}
-            className="border-t-4 border-orange-500 bg-white p-5 shadow-sm"
+            className="border border-slate-100 bg-white p-5 shadow-sm"
           >
             <span className="font-site text-4xl text-orange-500">
               {index + 1}
@@ -158,7 +158,7 @@ export default function AltoCustoFlow() {
       </section>
 
       <section className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
-        <div className="bg-white p-6 shadow-sm border-t-4 border-orange-500 sm:p-8">
+        <div className="border border-slate-100 bg-white p-6 shadow-sm sm:p-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="font-site text-sm uppercase tracking-[0.2em] text-orange-500">
@@ -231,7 +231,7 @@ export default function AltoCustoFlow() {
           )}
         </div>
 
-        <aside className="h-fit border-t-4 border-orange-500 bg-white p-6 shadow-sm sm:p-8">
+        <aside className="h-fit border border-slate-100 bg-white p-6 shadow-sm sm:p-8">
           <p className="font-site text-sm uppercase tracking-[0.2em] text-orange-500">
             Proximo passo
           </p>
@@ -295,7 +295,7 @@ export default function AltoCustoFlow() {
               href={document.href}
               target="_blank"
               rel="noreferrer"
-              className="border-t-4 border-orange-500 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+              className="border border-slate-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
             >
               <h3 className="font-site text-xl text-slate-700">
                 {document.title}
@@ -309,7 +309,7 @@ export default function AltoCustoFlow() {
       </section>
 
       <section className="grid gap-8 lg:grid-cols-[380px_minmax(0,1fr)]">
-        <div className="border-t-4 border-orange-500 bg-white p-6 shadow-sm sm:p-8">
+        <div className="border border-slate-100 bg-white p-6 shadow-sm sm:p-8">
           <h2 className="font-site text-3xl text-slate-700">
             Checklist da primeira pasta
           </h2>
