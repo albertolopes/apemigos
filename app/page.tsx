@@ -7,7 +7,7 @@ import RecentNews from '@app/components/RecentNews/RecentNews';
 
 export default function Home() {
   return (
-    <div className="mx-auto relative sm:px-20 py-2">
+    <div className="relative mx-auto max-w-[1440px] px-4 py-2 sm:px-8 lg:px-12">
       <div className="text-center w-full relative">
         <div className="absolute top-0 left-0 h-[200px] sm:h-[calc(100%-55px)] w-full bg-black opacity-50"></div>
         <video
@@ -24,13 +24,13 @@ export default function Home() {
             Esclerose Múltipla e Doenças Raras
           </h1>
         </div>
-        <div className="flex flex-col sm:flex-row relative items-center bg-white mt-[-10px] sm:mt-[-55px] mx-auto max-w-xs sm:max-w-4xl border-t-4 border-orange-500 font-site">
-          <h3 className="flex-1 sm:text-3xl py-4 px-8 text-center sm:text-left">
+        <div className="relative mx-auto mt-[-10px] flex max-w-xs flex-col items-center border-t-4 border-orange-500 bg-white font-site sm:mt-[-55px] sm:max-w-4xl sm:flex-row">
+          <h3 className="flex-1 px-6 py-4 text-center sm:px-8 sm:text-left sm:text-3xl">
             Juntos por mais informação, apoio e esperança
           </h3>
           <Link
             href="/contact"
-            className="btn-main sm:text-2xl sm:p-8 hover:bg-slate-600 w-fit"
+            className="btn-main w-fit hover:bg-slate-600 sm:p-8 sm:text-2xl"
           >
             Clique aqui
           </Link>
@@ -38,7 +38,7 @@ export default function Home() {
       </div>
 
       <div
-        className="flex mt-6 sm:mt-16 sm:gap-6 flex-col sm:flex-row"
+        className="mt-12 flex flex-col gap-12 sm:mt-20 sm:flex-row sm:gap-8"
         data-testid={testIds.HOME_PAGE.HIGHLIGHTS}
       >
         <div className="basis-1/3">
@@ -50,7 +50,7 @@ export default function Home() {
               style={{ objectFit: 'cover' }}
             />
           </div>
-          <div className="border-y-4 border-orange-500 p-8 sm:w-60 relative bg-white sm:mt-[-300px]">
+          <div className="relative border-y-4 border-orange-500 bg-white p-6 sm:mt-[-300px] sm:ml-8 sm:w-60 sm:p-8">
             <h3 className="text-2xl text-slate-700 font-site">
               Nossas Iniciativas
             </h3>
@@ -78,7 +78,7 @@ export default function Home() {
               style={{ objectFit: 'cover' }}
             />
           </div>
-          <div className="border-y-4 border-orange-500 p-8 sm:w-60 relative bg-white sm:ml-32 sm:mt-[-430px]">
+          <div className="relative border-y-4 border-orange-500 bg-white p-6 sm:ml-24 sm:mt-[-300px] sm:w-60 sm:p-8">
             <h3 className="text-2xl text-slate-700 font-site">
               Sobre a Apemigos
             </h3>
@@ -96,7 +96,7 @@ export default function Home() {
           </div>
         </div>
       </div>
-      <div className="flex flex-col sm:flex-row sm:mt-32 mb-12 sm:gap-12">
+      <div className="mb-12 mt-12 flex flex-col gap-12 sm:mt-24 sm:flex-row sm:gap-8">
         <div className="basis-2/3">
           <div className="h-[370px] sm:h-[470px] relative">
             <Image
@@ -106,7 +106,7 @@ export default function Home() {
               style={{ objectFit: 'cover' }}
             />
           </div>
-          <div className="border-y-4 border-orange-500 p-8 sm:w-60 relative bg-white sm:ml-44 sm:mt-[-230px]">
+          <div className="relative border-y-4 border-orange-500 bg-white p-6 sm:ml-32 sm:mt-[-230px] sm:w-60 sm:p-8">
             <h3 className="text-2xl text-slate-700 font-site">
               Notícias Recentes
             </h3>
@@ -129,7 +129,7 @@ export default function Home() {
               style={{ objectFit: 'cover' }}
             />
           </div>
-          <div className="border-y-4 border-orange-500 p-8 sm:w-60 relative bg-white sm:ml-32 sm:mt-[-530px]">
+          <div className="relative border-y-4 border-orange-500 bg-white p-6 sm:ml-24 sm:mt-[-300px] sm:w-60 sm:p-8">
             <h3 className="text-2xl text-slate-700 font-site">
               Alto Custo sem labirinto
             </h3>

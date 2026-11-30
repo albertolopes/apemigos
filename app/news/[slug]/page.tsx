@@ -14,11 +14,18 @@ export default async function New({
   const { slug } = await params;
 
   // No servidor, o cache() unifica esta chamada com a do layout (generateMetadata)
+  const item = await ( /^\d+$/.test(slug)
+    ? newsService.getNewsContent(Number(slug))
+    : newsService.getNewsContentBySlug(slug)
+  ).catch(() => null);
   const item = await newsService.getNewsContentBySlug(slug);
 
   if (!item) {
     notFound();
   }
+
+  const newsUrl = `${baseUrl}/news/${encodeURIComponent(slug)}`;
+  const imageUrl = item.noticia.image || fallbackImageUrl;
 
   // Esquema de Dados Estruturados (JSON-LD) para o Google
   const jsonLd = {
