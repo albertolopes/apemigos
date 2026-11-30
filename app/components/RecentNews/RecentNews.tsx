@@ -24,12 +24,9 @@ export default function RecentNews() {
     fetchRecentNews();
   }, []);
 
-  if (isLoading) return null;
-  if (news.length === 0) return null;
-
   return (
-    <section className="py-12 border-t border-slate-100">
-      <div className="flex justify-between items-end mb-8">
+    <section className="border-t border-slate-100 py-12 sm:py-16">
+      <div className="mb-8 flex items-end justify-between">
         <div>
           <h2 className="text-2xl font-site text-orange-500">
             Últimas Notícias
@@ -46,7 +43,7 @@ export default function RecentNews() {
         </Link>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {news.length > 0 && <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
         {news.map((item) => (
           <Link
             key={item.id}
@@ -86,7 +83,7 @@ export default function RecentNews() {
             </div>
           </Link>
         ))}
-      </div>
+      </div>}
     </section>
   );
 }

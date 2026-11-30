@@ -6,10 +6,10 @@ import Link from 'next/link';
 const Header = () => (
   <>
     <header
-      className="w-full my-4 px-3 sm:px-8"
+      className="my-4 w-full px-4 sm:px-8"
       data-testid={testIds.LAYOUT.HEADER}
     >
-      <div className="flex sm:px-6 sm:px-14 h-header sm:items-center sm:gap-4 sm:gap-8">
+      <div className="flex h-header items-center sm:px-14">
         <h2 className="flex-1">
           <Link
             href="/"

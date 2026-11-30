@@ -10,6 +10,7 @@ const baseNavbarItems = [
   { ref: '/news', label: 'Notícias' },
   // { ref: '/projects', label: 'Projetos' },
   { ref: '/alto-custo', label: 'Alto Custo' },
+  { ref: '/jornada-em', label: 'Jornada com EM' },
   //   { ref: '/team', label: 'Equipe' },
   // { ref: '/association', label: 'Cartão da pessoa com EM' },
   { ref: '/contact', label: 'Contato' },

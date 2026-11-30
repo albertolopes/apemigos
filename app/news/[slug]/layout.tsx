@@ -19,9 +19,9 @@ export async function generateMetadata({
   }
 
   try {
-    const item: NewsContentResponse = await newsService.getNewsContentBySlug(
-      slug
-    );
+    const item: NewsContentResponse = /^\d+$/.test(slug)
+      ? await newsService.getNewsContent(Number(slug))
+      : await newsService.getNewsContentBySlug(slug);
 
     if (!item || !item.noticia) {
       return {
@@ -29,6 +29,7 @@ export async function generateMetadata({
       };
     }
 
+    const canonicalPath = `/news/${encodeURIComponent(slug)}`;
     const title = `${item.noticia.title} | Apemigos`;
     const description = item.noticia.shortDescription;
     const imageUrl =
@@ -44,7 +45,7 @@ export async function generateMetadata({
         title,
         description,
         type: 'article',
-        url: `https://apemigosbrasil.org.br/news/${slug}`,
+        url: `https://apemigosbrasil.org.br${canonicalPath}`,
         images: [
           {
             url: imageUrl,

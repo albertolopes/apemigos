@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 export default function DonateBanner() {
   return (
-    <section className="w-full py-8">
+    <section className="w-full py-4 sm:py-8">
       <div className="border-t-4 border-orange-500 bg-white px-6 py-8 shadow-sm sm:px-10">
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div className="max-w-2xl">

@@ -50,7 +50,7 @@ const firstTimeSteps = [
 export default function AltoCustoPage() {
   return (
     <div className="bg-slate-50">
-      <section className="relative overflow-hidden bg-white">
+      <section className="relative overflow-hidden bg-slate-50">
         <div className="absolute inset-x-0 top-0 h-56 bg-orange-500/10 sm:h-72">
           <Image
             src="https://i.imgur.com/8vMvIzd.png"
@@ -60,7 +60,7 @@ export default function AltoCustoPage() {
             priority
           />
         </div>
-        <div className="max-w-7xl mx-auto px-6 pb-16 pt-32 sm:px-20 sm:pb-24 sm:pt-44 relative">
+        <div className="relative mx-auto max-w-7xl px-6 pb-8 pt-32 sm:px-20 sm:pb-12 sm:pt-44">
           <div className="max-w-4xl border-t-4 border-orange-500 bg-white p-8 shadow-sm sm:p-12">
             <p className="font-site text-sm uppercase tracking-[0.25em] text-orange-500">
               CEAF / Alto Custo no DF
@@ -104,9 +104,9 @@ export default function AltoCustoPage() {
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-6 py-12 sm:px-20 sm:py-16">
+      <div className="mx-auto max-w-7xl px-6 pb-12 pt-6 sm:px-20 sm:pb-16 sm:pt-8">
         <section className="mb-16 grid gap-6 lg:grid-cols-[minmax(0,1fr)_420px]">
-          <div className="border-t-4 border-orange-500 bg-white p-6 shadow-sm sm:p-8">
+          <div className="border border-slate-100 bg-white p-6 shadow-sm sm:p-8">
             <h2 className="font-site text-slate-700 text-3xl text-slate-700">
               O que e o CEAF?
             </h2>
@@ -124,7 +124,7 @@ export default function AltoCustoPage() {
             </p>
           </div>
 
-          <div className="border-t-4 border-orange-500 bg-white p-6 shadow-sm sm:p-8">
+          <div className="border border-slate-100 bg-white p-6 shadow-sm sm:p-8">
             <h2 className="font-site text-slate-700 text-3xl text-slate-700">
               Antes de comecar
             </h2>
@@ -157,7 +157,7 @@ export default function AltoCustoPage() {
             {firstTimeSteps.map((step) => (
               <article
                 key={step.title}
-                className="border-t-4 border-orange-500 bg-white p-5 shadow-sm"
+                className="border border-slate-100 bg-white p-5 shadow-sm"
               >
                 <h3 className="font-site text-slate-700 text-xl text-slate-700">
                   {step.title}
@@ -210,7 +210,7 @@ export default function AltoCustoPage() {
               href={ceafDigitalPage}
               target="_blank"
               rel="noreferrer"
-              className="border-t-4 border-orange-500 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+              className="border border-slate-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
             >
               <h3 className="font-site text-xl text-slate-700">CEAF Digital</h3>
               <p className="mt-3 text-sm leading-6 text-slate-500">
@@ -222,7 +222,7 @@ export default function AltoCustoPage() {
               href={agendaDfPage}
               target="_blank"
               rel="noreferrer"
-              className="border-t-4 border-orange-500 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+              className="border border-slate-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
             >
               <h3 className="font-site text-xl text-slate-700">Agenda DF</h3>
               <p className="mt-3 text-sm leading-6 text-slate-500">
@@ -235,7 +235,7 @@ export default function AltoCustoPage() {
               href={agendaDfHomePage}
               target="_blank"
               rel="noreferrer"
-              className="border-t-4 border-orange-500 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+              className="border border-slate-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
             >
               <h3 className="font-site text-xl text-slate-700">
                 Inicio do Agenda DF
@@ -249,7 +249,7 @@ export default function AltoCustoPage() {
               href={onlineSchedulingNews}
               target="_blank"
               rel="noreferrer"
-              className="border-t-4 border-orange-500 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+              className="border border-slate-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
             >
               <h3 className="font-site text-xl text-slate-700">
                 Noticia oficial
