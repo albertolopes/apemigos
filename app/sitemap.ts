@@ -34,18 +34,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     }));
-    const news = await getAllNews();
-
-    newsRoutes = news.map((item) => {
-      const identifier = item.slug || String(item.id);
-
-      return {
-        url: `${baseUrl}/news/${encodeURIComponent(identifier)}`,
-        lastModified: getValidDate(item.updatedAt, item.createdAt, item.date),
-        changeFrequency: 'monthly' as const,
-        priority: 0.7,
-      };
-    });
   } catch (error) {
     console.error('Falha ao gerar sitemap para notícias:', error);
   }

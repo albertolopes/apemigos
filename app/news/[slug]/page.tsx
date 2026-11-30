@@ -3,6 +3,9 @@ import { LongDescription } from './LongDescription';
 import { newsService } from '@services';
 import { notFound } from 'next/navigation';
 
+const baseUrl = 'https://apemigosbrasil.org.br';
+const fallbackImageUrl = `${baseUrl}/images/logo.png`;
+
 export const dynamic = 'force-dynamic';
 export const revalidate = 3600;
 
@@ -14,11 +17,10 @@ export default async function New({
   const { slug } = await params;
 
   // No servidor, o cache() unifica esta chamada com a do layout (generateMetadata)
-  const item = await ( /^\d+$/.test(slug)
+  const item = await (/^\d+$/.test(slug)
     ? newsService.getNewsContent(Number(slug))
     : newsService.getNewsContentBySlug(slug)
   ).catch(() => null);
-  const item = await newsService.getNewsContentBySlug(slug);
 
   if (!item) {
     notFound();
