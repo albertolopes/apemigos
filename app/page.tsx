@@ -7,7 +7,7 @@ import RecentNews from '@app/components/RecentNews/RecentNews';
 
 export default function Home() {
   return (
-    <div className="relative mx-auto max-w-[1600px] px-4 py-2 sm:px-8 lg:px-12">
+    <div className="relative mx-4 py-2 sm:mx-20">
       <div className="text-center w-full relative">
         <div className="absolute top-0 left-0 h-[200px] sm:h-[calc(100%-55px)] w-full bg-black opacity-50"></div>
         <video
