@@ -1,28 +1,17 @@
-'use client';
-
-import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { newsService, NewsItem } from '@services';
 import { formatDate } from '@app/utils/date-formatter';
 
-export default function RecentNews() {
-  const [news, setNews] = useState<NewsItem[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+export default async function RecentNews() {
+  let news: NewsItem[] = [];
 
-  useEffect(() => {
-    async function fetchRecentNews() {
-      try {
-        const response = await newsService.getNews(0, 3);
-        setNews(response.content);
-      } catch (error) {
-        console.error('Erro ao buscar notícias recentes:', error);
-      } finally {
-        setIsLoading(false);
-      }
-    }
-    fetchRecentNews();
-  }, []);
+  try {
+    const response = await newsService.getNews(0, 3);
+    news = response.content;
+  } catch (error) {
+    console.error('Erro ao buscar notícias recentes:', error);
+  }
 
   return (
     <section className="border-t border-slate-100 py-12 sm:py-16">
@@ -43,7 +32,8 @@ export default function RecentNews() {
         </Link>
       </div>
 
-      {news.length > 0 && <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+      {news.length > 0 && (
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
         {news.map((item) => (
           <Link
             key={item.id}
@@ -83,7 +73,8 @@ export default function RecentNews() {
             </div>
           </Link>
         ))}
-      </div>}
+        </div>
+      )}
     </section>
   );
 }

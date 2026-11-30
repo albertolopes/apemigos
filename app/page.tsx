@@ -5,7 +5,7 @@ import DonateBanner from './components/DonateBanner/DonateBanner';
 import Link from 'next/link';
 import RecentNews from '@app/components/RecentNews/RecentNews';
 
-export default function Home() {
+export default async function Home() {
   return (
     <div className="relative mx-4 py-2 sm:mx-20">
       <div className="text-center w-full relative">
@@ -144,7 +144,7 @@ export default function Home() {
           </div>
         </div>
       </div>
-      <RecentNews />
+      {await RecentNews()}
       <DonateBanner />
       <SocialEmbeds />
     </div>
