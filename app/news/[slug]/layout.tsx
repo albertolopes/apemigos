@@ -39,7 +39,7 @@ export async function generateMetadata({
       title,
       description,
       alternates: {
-        canonical: canonicalPath,
+        canonical: `/news/${slug}`,
       },
       openGraph: {
         title,
