@@ -125,49 +125,35 @@ export default async function EventoDetalhePage({
             </p>
           </section>
 
-          {evento.apoioInstitucionalNome && (
+          {evento.apoiosInstitucionais?.length ? (
             <section className="mt-10 flex flex-col items-center justify-between gap-6 border border-slate-100 bg-white p-6 text-center shadow-sm sm:flex-row sm:p-8 sm:text-left">
-              <div>
+              <div className="w-full">
                 <p className="font-site text-sm uppercase tracking-[0.2em] text-orange-500">
                   Apoio institucional
                 </p>
-                <h2 className="mt-2 font-site text-2xl text-slate-800">
-                  {evento.apoioInstitucionalNome}
-                </h2>
-                {evento.apoioInstitucionalUrl && (
-                  <a
-                    href={evento.apoioInstitucionalUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-3 inline-block text-sm font-semibold text-orange-600 hover:underline"
-                  >
-                    Conheça o apoiador →
-                  </a>
-                )}
+                <div className="mt-5 flex flex-wrap items-center justify-center gap-6 sm:justify-start">
+                  {evento.apoiosInstitucionais.map((apoio) => {
+                    const content = (
+                      <>
+                        {apoio.logo && <img src={apoio.logo} alt={apoio.nome} className="h-20 w-28 object-contain" />}
+                        <span className="font-site text-lg text-slate-800">{apoio.nome}</span>
+                      </>
+                    );
+
+                    return apoio.url ? (
+                      <a key={apoio.id || apoio.nome} href={apoio.url} target="_blank" rel="noreferrer" className="flex min-w-32 flex-col items-center gap-2 hover:opacity-80">
+                        {content}
+                      </a>
+                    ) : (
+                      <div key={apoio.id || apoio.nome} className="flex min-w-32 flex-col items-center gap-2">
+                        {content}
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
-              {evento.apoioInstitucionalLogo && evento.apoioInstitucionalUrl ? (
-                <a
-                  href={evento.apoioInstitucionalUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={evento.apoioInstitucionalNome}
-                  className="shrink-0"
-                >
-                  <img
-                    src={evento.apoioInstitucionalLogo}
-                    alt={evento.apoioInstitucionalNome}
-                    className="h-24 w-24 object-contain"
-                  />
-                </a>
-              ) : evento.apoioInstitucionalLogo ? (
-                <img
-                  src={evento.apoioInstitucionalLogo}
-                  alt={evento.apoioInstitucionalNome}
-                  className="h-24 w-24 shrink-0 object-contain"
-                />
-              ) : null}
             </section>
-          )}
+          ) : null}
 
           {(inicioInscricoes || fimInscricoes) && (
             <section className="mt-10 border-t border-slate-200 pt-8">
