@@ -126,26 +126,26 @@ export default async function EventoDetalhePage({
           </section>
 
           {evento.apoiosInstitucionais?.length ? (
-            <section className="mt-10 flex flex-col items-center justify-between gap-6 border border-slate-100 bg-white p-6 text-center shadow-sm sm:flex-row sm:p-8 sm:text-left">
+            <section className="mt-10 border border-slate-100 bg-white p-6 text-center shadow-sm sm:p-8">
               <div className="w-full">
                 <p className="font-site text-sm uppercase tracking-[0.2em] text-orange-500">
                   Apoio institucional
                 </p>
-                <div className="mt-5 flex flex-wrap items-center justify-center gap-6 sm:justify-start">
+                <div className="mt-5 grid w-full grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
                   {evento.apoiosInstitucionais.map((apoio) => {
                     const content = (
                       <>
-                        {apoio.logo && <img src={apoio.logo} alt={apoio.nome} className="h-20 w-28 object-contain" />}
-                        <span className="font-site text-lg text-slate-800">{apoio.nome}</span>
+                        {apoio.logo && <img src={apoio.logo} alt={apoio.nome} className="h-16 w-full max-w-32 object-contain" />}
+                        <span className="break-words font-site text-sm text-slate-800 sm:text-base">{apoio.nome}</span>
                       </>
                     );
 
                     return apoio.url ? (
-                      <a key={apoio.id || apoio.nome} href={apoio.url} target="_blank" rel="noreferrer" className="flex min-w-32 flex-col items-center gap-2 hover:opacity-80">
+                      <a key={apoio.id || apoio.nome} href={apoio.url} target="_blank" rel="noreferrer" className="flex min-w-0 flex-col items-center justify-center gap-2 border border-slate-100 p-3 hover:opacity-80">
                         {content}
                       </a>
                     ) : (
-                      <div key={apoio.id || apoio.nome} className="flex min-w-32 flex-col items-center gap-2">
+                      <div key={apoio.id || apoio.nome} className="flex min-w-0 flex-col items-center justify-center gap-2 border border-slate-100 p-3">
                         {content}
                       </div>
                     );
