@@ -49,10 +49,44 @@ const chapterContent: Record<number, { paragraphs: string[]; bullets: string[] }
   12: { paragraphs: ['Antes da consulta, reserve alguns minutos para refletir sobre as últimas semanas e registrar dúvidas. Não existe pergunta pequena quando o assunto é sua saúde.', 'Você não precisa resolver tudo de uma vez. Escolha o que é mais importante neste momento e combine com a equipe um próximo passo.'], bullets: ['Tive algum sintoma novo? Quando começou e quanto durou?', 'Estou conseguindo seguir o tratamento? Tive efeitos adversos?', 'Quais exames preciso realizar ou repetir?', 'Tenho dúvidas sobre exercícios, trabalho, viagens ou vacinação?', 'Meu próximo objetivo é entender o diagnóstico, organizar documentos, conversar sobre o tratamento, buscar apoio emocional ou melhorar a qualidade de vida.'] },
 } as any;
 
+function normalizeSearch(value: string) {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLocaleLowerCase()
+    .trim();
+}
+
 export default function JornadaEMPage() {
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState<number | null>(null);
-  const filtered = useMemo(() => chapters.map((chapter, index) => ({ chapter: [chapter[0], chapter[1], chapterContent[index]?.paragraphs || chapter[2]] as [string, string, string[]], index })).filter(({ chapter }) => !query || chapter.join(' ').toLocaleLowerCase().includes(query.toLocaleLowerCase())), [query]);
+  const filtered = useMemo(() => {
+    const normalizedQuery = normalizeSearch(query);
+
+    return chapters
+      .map((chapter, index) => ({
+        chapter: [
+          chapter[0],
+          chapter[1],
+          chapterContent[index]?.paragraphs || chapter[2],
+        ] as [string, string, string[]],
+        index,
+      }))
+      .filter(({ chapter, index }) => {
+        if (!normalizedQuery) return true;
+
+        const searchableContent = [
+          ...chapter,
+          ...chapterContent[index]?.bullets || [],
+        ]
+          .join(' ')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLocaleLowerCase();
+
+        return searchableContent.includes(normalizedQuery);
+      });
+  }, [query]);
   return <div className="bg-slate-50">
     <section className="relative overflow-hidden bg-slate-50"><div className="absolute inset-x-0 top-0 h-56 bg-orange-500/10 sm:h-72"><Image src="https://i.imgur.com/ZmpIOMp.png" alt="Guia da jornada do paciente com esclerose múltipla" fill className="object-cover" priority /></div><div className="relative mx-auto max-w-[1440px] px-4 pb-8 pt-32 sm:px-8 sm:pb-12 sm:pt-44 lg:px-12"><div className="max-w-4xl border-t-4 border-orange-500 bg-white p-6 shadow-sm sm:p-12"><p className="font-site text-sm uppercase tracking-[0.25em] text-orange-500">Guia Apemigos</p><h1 className="mt-4 font-site text-5xl leading-tight text-slate-700 sm:text-7xl">Jornada do paciente com Esclerose Múltipla</h1><p className="mt-6 max-w-3xl text-base leading-8 text-slate-500">Receber o diagnóstico pode trazer perguntas, descobertas e adaptações. Cada pessoa vivencia esse processo de maneira única e precisa de tempo, informação confiável e apoio. Encontre aqui informação, cuidado e autonomia em cada etapa da sua jornada.</p></div></div></section>
     <main className="mx-auto max-w-[1440px] px-4 pb-10 pt-6 sm:px-8 sm:pb-16 sm:pt-8 lg:px-12">
