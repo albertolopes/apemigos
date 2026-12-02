@@ -125,6 +125,50 @@ export default async function EventoDetalhePage({
             </p>
           </section>
 
+          {evento.apoioInstitucionalNome && (
+            <section className="mt-10 flex flex-col items-center justify-between gap-6 border border-slate-100 bg-white p-6 text-center shadow-sm sm:flex-row sm:p-8 sm:text-left">
+              <div>
+                <p className="font-site text-sm uppercase tracking-[0.2em] text-orange-500">
+                  Apoio institucional
+                </p>
+                <h2 className="mt-2 font-site text-2xl text-slate-800">
+                  {evento.apoioInstitucionalNome}
+                </h2>
+                {evento.apoioInstitucionalUrl && (
+                  <a
+                    href={evento.apoioInstitucionalUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-3 inline-block text-sm font-semibold text-orange-600 hover:underline"
+                  >
+                    Conheça o apoiador →
+                  </a>
+                )}
+              </div>
+              {evento.apoioInstitucionalLogo && evento.apoioInstitucionalUrl ? (
+                <a
+                  href={evento.apoioInstitucionalUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={evento.apoioInstitucionalNome}
+                  className="shrink-0"
+                >
+                  <img
+                    src={evento.apoioInstitucionalLogo}
+                    alt={evento.apoioInstitucionalNome}
+                    className="h-24 w-24 object-contain"
+                  />
+                </a>
+              ) : evento.apoioInstitucionalLogo ? (
+                <img
+                  src={evento.apoioInstitucionalLogo}
+                  alt={evento.apoioInstitucionalNome}
+                  className="h-24 w-24 shrink-0 object-contain"
+                />
+              ) : null}
+            </section>
+          )}
+
           {(inicioInscricoes || fimInscricoes) && (
             <section className="mt-10 border-t border-slate-200 pt-8">
               <h2 className="font-site text-2xl text-slate-800">Inscrições</h2>

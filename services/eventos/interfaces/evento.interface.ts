@@ -9,6 +9,9 @@ export interface Evento {
   shortDescription?: string;
   resumo?: string;
   imagem?: string;
+  apoioInstitucionalNome?: string;
+  apoioInstitucionalLogo?: string;
+  apoioInstitucionalUrl?: string;
   image?: string;
   cover?: string;
   local?: string;
