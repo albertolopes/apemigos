@@ -12,6 +12,7 @@ export interface Evento {
   apoioInstitucionalNome?: string;
   apoioInstitucionalLogo?: string;
   apoioInstitucionalUrl?: string;
+  apoiosInstitucionais?: EventoApoioInstitucional[];
   image?: string;
   cover?: string;
   local?: string;
@@ -23,6 +24,14 @@ export interface Evento {
   fimInscricoes?: string;
   limiteInscricoes?: number | null;
   inscricoesAbertas?: boolean;
+}
+
+export interface EventoApoioInstitucional {
+  id?: number;
+  nome: string;
+  logo?: string;
+  url?: string;
+  ordem?: number;
 }
 
 export interface EventosResponse {
